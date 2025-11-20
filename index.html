@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Venkata Sai Nagalla | Java Full Stack Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-alt: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(15,23,42,0.95), rgba(15,23,42,0.7));
+      border-bottom: 1px solid rgba(31,41,55,0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+      background: radial-gradient(circle, #0f172a, #020617);
+    }
+
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 0.95rem;
+    }
+
+    .nav-role {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 2rem;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.7);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.25);
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: none;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #0b1120;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      border-color: var(--border);
+      background: rgba(15,23,42,0.7);
+      color: var(--muted);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span strong {
+      color: var(--text);
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 60%);
+      border: 1px solid rgba(31,41,55,0.9);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      font-size: 0.75rem;
+    }
+
+    .tag-pill {
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56,189,248,0.4);
+      color: #e0f2fe;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hero-card-divider {
+      height: 1px;
+      background: rgba(31,41,55,0.9);
+      margin: 0.9rem 0;
+    }
+
+    .hero-stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-stat-row strong {
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 1.75rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .section-body {
+      border-radius: var(--radius-xl);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(31,41,55,0.9);
+      padding: 1.25rem;
+    }
+
+    /* About */
+    .about-text {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .about-text p + p {
+      margin-top: 0.7rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-card {
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31,41,55,0.9);
+      padding: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .skill-card h3 {
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      color: #e5e7eb;
+    }
+
+    .skill-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .skill-chip {
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(31,41,55,0.9);
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .exp-card {
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      border: 1px solid rgba(31,41,55,0.9);
+      background: #020617;
+      position: relative;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .exp-company {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .exp-dates {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .exp-tech {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-bullets {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 1rem;
+    }
+
+    .exp-bullets li + li {
+      margin-top: 0.25rem;
+    }
+
+    /* Cloud & DevOps Highlight */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .pill-row span {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(31,41,55,0.9);
+      background: #020617;
+      color: var(--muted);
+    }
+
+    /* Education & Certifications */
+    .edu-item, .cert-item {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .edu-item strong, .cert-item strong {
+      color: var(--text);
+    }
+
+    .edu-item span, .cert-item span {
+      display: block;
+      font-size: 0.78rem;
+      margin-top: 0.1rem;
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .contact-info a {
+      color: var(--accent);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 0.7rem;
+      border: 1px solid rgba(31,41,55,0.9);
+      background: #020617;
+      color: var(--text);
+      padding: 0.45rem 0.6rem;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.4);
+    }
+
+    footer {
+      padding: 1.5rem 0 2rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <div class="avatar">VS</div>
+        <div>
+          <div class="nav-name">Venkata Sai Nagalla</div>
+          <div class="nav-role">Java Full Stack Developer</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#cloud">Cloud & DevOps</a>
+        <a href="#education">Education</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Open to Backend / Full Stack roles</span>
+          </div>
+          <h1>Venkata Sai <span>Nagalla</span></h1>
+          <div class="hero-role">Java Full Stack Developer · Microservices · Cloud Native</div>
+          <p class="hero-text">
+            5+ years of experience designing and delivering scalable enterprise applications with
+            Java 17+, Spring Boot, React, REST/OpenAPI 3, and event-driven architectures on AWS &amp; GCP.
+            Strong focus on clean APIs, test automation, and reliable CI/CD pipelines.
+          </p>
+          <div class="hero-buttons">
+            
+            <a class="btn btn-outline" href="#contact">
+              Contact Me
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>5+ yrs</strong> enterprise experience</span>
+            <span><strong>Java · Spring Boot · React</strong></span>
+            <span><strong>AWS · EKS · Lambda · Kafka</strong></span>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-title">Current Focus</div>
+          <div class="tag-grid">
+            <span class="tag-pill">Microservices (Java 17)</span>
+            <span class="tag-pill">Spring Boot</span>
+            <span class="tag-pill">React.js</span>
+            <span class="tag-pill">Event-driven (Kafka)</span>
+            <span class="tag-pill">AWS EKS &amp; Lambda</span>
+            <span class="tag-pill">Terraform &amp; Docker</span>
+          </div>
+          <div class="hero-card-divider"></div>
+          <div class="hero-stat-row">
+            <span>Based in</span>
+            <span><strong>United States</strong></span>
+          </div>
+          <div class="hero-stat-row">
+            <span>Looking for</span>
+            <span><strong>Java / Full Stack roles</strong></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-header">
+        <h2 class="section-title">About</h2>
+        <p class="section-subtitle">
+          Java &amp; cloud-native engineer focused on robust backend systems and clean user experiences.
+        </p>
+      </div>
+      <div class="section-body">
+        <div class="about-text">
+          <p>
+            I am a Java Full Stack Developer with over 5 years of experience delivering enterprise-grade
+            applications across financial, healthcare, and public sector domains.
+          </p>
+          <p>
+            I specialize in building microservices and event-driven systems using Java, Spring Boot,
+            Spring Data JPA, Kafka, and REST/OpenAPI 3, and deploying them to AWS/GCP using container
+            platforms like EKS and tools like Docker, Helm, and Terraform.
+          </p>
+          <p>
+            On the front-end, I build modular, responsive interfaces with React, Angular, and modern
+            JavaScript/TypeScript. I care deeply about code quality and reliability, using JUnit 5,
+            Mockito, Jasmine, Karma, Protractor, and JaCoCo to keep defects low and deployments safe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">
+          A snapshot of my core technical stack across backend, frontend, cloud, data, and quality.
+        </p>
+      </div>
+      <div class="section-body">
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Backend &amp; Java</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">Java (21)</span>
+              <span class="skill-chip">Kotlin</span>
+              <span class="skill-chip">Spring Boot</span>
+              <span class="skill-chip">Spring MVC</span>
+              <span class="skill-chip">Spring Data JPA</span>
+              <span class="skill-chip">Hibernate</span>
+              <span class="skill-chip">JPA</span>
+              <span class="skill-chip">Servlets &amp; JSP</span>
+              <span class="skill-chip">Guidewire</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Redux</span>
+              <span class="skill-chip">Angular</span>
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">Bootstrap</span>
+              <span class="skill-chip">SASS / LESS</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">jQuery</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>APIs &amp; Integration</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">RESTful APIs</span>
+              <span class="skill-chip">SOAP</span>
+              <span class="skill-chip">JSON / XML</span>
+              <span class="skill-chip">OpenAPI 3</span>
+              <span class="skill-chip">API Connect</span>
+              <span class="skill-chip">IBM IIB</span>
+              <span class="skill-chip">WebSphere MQ</span>
+              <span class="skill-chip">Layer 7 Gateway</span>
+              <span class="skill-chip">OAuth 2.0</span>
+              <span class="skill-chip">JWT</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Cloud &amp; DevOps</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">AWS · Azure · GCP</span>
+              <span class="skill-chip">AWS EKS</span>
+              <span class="skill-chip">AWS Lambda</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">Terraform</span>
+              <span class="skill-chip">Helm</span>
+              <span class="skill-chip">Jenkins</span>
+              <span class="skill-chip">Git / GitHub / Bitbucket</span>
+              <span class="skill-chip">Maven</span>
+              <span class="skill-chip">Gradle</span>
+              <span class="skill-chip">Postman</span>
+              <span class="skill-chip">Swagger</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Data &amp; Messaging</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">Oracle</span>
+              <span class="skill-chip">MySQL</span>
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">SQL Server</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">DynamoDB</span>
+              <span class="skill-chip">SQL / PL-SQL</span>
+              <span class="skill-chip">Apache Kafka</span>
+              <span class="skill-chip">JMS</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Testing &amp; Observability</h3>
+            <div class="skill-chip-row">
+              <span class="skill-chip">JUnit 5</span>
+              <span class="skill-chip">Mockito</span>
+              <span class="skill-chip">Jasmine</span>
+              <span class="skill-chip">Karma</span>
+              <span class="skill-chip">Protractor</span>
+              <span class="skill-chip">JaCoCo</span>
+              <span class="skill-chip">ELK Stack</span>
+              <span class="skill-chip">Splunk</span>
+              <span class="skill-chip">Nagios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="section-header">
+        <h2 class="section-title">Experience</h2>
+        <p class="section-subtitle">Key roles and impact across finance, healthcare, and government.</p>
+      </div>
+      <div class="section-body">
+        <div class="timeline">
+          <!-- LPL Financial -->
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Java Developer</div>
+                <div class="exp-company">LPL Financial</div>
+              </div>
+              <div class="exp-dates">Apr 2025 – Present</div>
+            </div>
+            <p class="exp-tech">
+              Java, Kotlin, Spring Boot, Spring Data JPA, REST/OpenAPI 3, React, Angular, Node.js,
+              AWS EKS, AWS Lambda, DynamoDB, GCP, Docker, Helm, Terraform, Kafka, IBM IIB, WebSphere MQ,
+              API Connect, OAuth 2.0, Jenkins, JaCoCo, Oracle, MySQL.
+            </p>
+            <ul class="exp-bullets">
+              <li>
+                Developed and optimized microservices using Java, Spring Boot, Spring Data JPA and
+                REST/OpenAPI 3, improving response times and API consistency across platforms.
+              </li>
+              <li>
+                Built and deployed cloud-native services on AWS &amp; GCP using EKS, Lambda, Docker,
+                Helm and Terraform to automate infrastructure provisioning and reduce operational overhead.
+              </li>
+              <li>
+                Designed event-driven integrations with Kafka, IBM IIB, WebSphere MQ and API Connect,
+                using OAuth 2.0 for secure, reliable data exchange across distributed systems.
+              </li>
+              <li>
+                Enhanced UI with React, Angular, HTML5 and CSS3 to provide richer experiences
+                tightly integrated with backend services.
+              </li>
+              <li>
+                Improved release quality with JUnit, Mockito, Jasmine, Karma, Protractor and JaCoCo,
+                integrated into Jenkins + Git pipelines for high coverage and defect reduction.
+              </li>
+            </ul>
+          </article>
+
+          <!-- Conifer Health Solutions -->
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Java Full Stack Developer</div>
+                <div class="exp-company">Conifer Health Solutions</div>
+              </div>
+              <div class="exp-dates">Feb 2024 – Mar 2025</div>
+            </div>
+            <p class="exp-tech">
+              React.js, Redux, Node.js, Spring Data JPA, Hibernate, RESTful APIs, JWT, MongoDB,
+              Elasticsearch, AWS (EC2, EKS, Lambda), Terraform, ELK Stack, CloudWatch, Nagios, Sass.
+            </p>
+            <ul class="exp-bullets">
+              <li>
+                Built responsive front-end features with React.js and Redux using modular CSS and
+                reusable components to improve user experience and reduce UI defects.
+              </li>
+              <li>
+                Implemented and enhanced microservices with Spring Data JPA, Hibernate, RESTful APIs
+                and Node.js for secure, performant data flows across distributed systems.
+              </li>
+              <li>
+                Integrated JWT-based authentication and authorization to secure critical business workflows
+                and reduce unauthorized access.
+              </li>
+              <li>
+                Designed data solutions using MongoDB and Elasticsearch for fast search and real-time
+                analytics on high-volume datasets.
+              </li>
+              <li>
+                Automated cloud deployments to AWS with Terraform and strengthened observability using ELK,
+                CloudWatch and Nagios to reduce downtime and speed up incident resolution.
+              </li>
+            </ul>
+          </article>
+
+          <!-- National Informatics Centre -->
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Java Developer</div>
+                <div class="exp-company">National Informatics Centre</div>
+              </div>
+              <div class="exp-dates">Jun 2019 – Nov 2022</div>
+            </div>
+            <p class="exp-tech">
+              Java, Spring Boot, RESTful APIs, Hibernate, JPA, SQL, PL/SQL, OAuth2, JWT,
+              Jenkins, Maven, Linux.
+            </p>
+            <ul class="exp-bullets">
+              <li>
+                Maintained scalable government web applications built with Java and Spring Boot to support
+                critical citizen-facing services.
+              </li>
+              <li>
+                Implemented OAuth2 and JWT-based security to enhance data protection across public portals.
+              </li>
+              <li>
+                Automated data workflows with Hibernate and JPA, reducing manual processing time and
+                improving data accuracy.
+              </li>
+              <li>
+                Participated in migrating legacy monoliths to microservices on Linux servers, increasing
+                deployment frequency.
+              </li>
+              <li>
+                Tuned SQL queries and PL/SQL procedures for large government databases to improve retrieval performance.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cloud & DevOps -->
+    <section id="cloud">
+      <div class="section-header">
+        <h2 class="section-title">Cloud &amp; DevOps</h2>
+        <p class="section-subtitle">
+          Building cloud-native systems with observability, automation, and reliability in mind.
+        </p>
+      </div>
+      <div class="section-body">
+        <p style="font-size:0.9rem; color:#9ca3af; margin-bottom:0.8rem;">
+          I work across AWS, Azure, and GCP with a focus on containerized workloads, infrastructure
+          as code, and robust CI/CD. My goal is to keep deployments repeatable, observable, and safe.
+        </p>
+        <div class="pill-row">
+          <span>AWS EKS &amp; ECS</span>
+          <span>AWS Lambda</span>
+          <span>Terraform IaC</span>
+          <span>Docker Containers</span>
+          <span>Helm Charts</span>
+          <span>Jenkins Pipelines</span>
+          <span>GitHub / Bitbucket</span>
+          <span>ELK Stack (Elastic, Logstash, Kibana)</span>
+          <span>CloudWatch</span>
+          <span>Nagios</span>
+          <span>SonarQube</span>
+          <span>CI/CD &amp; Code Quality</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-header">
+        <h2 class="section-title">Education</h2>
+        <p class="section-subtitle">Formal education that supports my software engineering practice.</p>
+      </div>
+      <div class="section-body">
+        <div class="edu-item">
+          <strong>Master of Science in Computer Science</strong>
+          <span>University of North Texas · Jan 2023 – Dec 2024</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="section-header">
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-subtitle">Credentials that validate my Java and cloud expertise.</p>
+      </div>
+      <div class="section-body">
+        <div class="cert-list">
+          <div class="cert-item">
+            <strong>Oracle Certified Professional: Java EE 7 Application Developer</strong>
+          </div>
+          <div class="cert-item">
+            <strong>Oracle Certified Professional: Java SE 11 Developer</strong>
+          </div>
+          <div class="cert-item">
+            <strong>AWS Certified Developer – Associate</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Let’s discuss roles, projects, or collaboration opportunities.</p>
+      </div>
+      <div class="section-body">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>
+              I am available for Java / Spring Boot, backend, and full stack roles, particularly where
+              cloud-native architectures and strong engineering practices are important.
+            </p>
+            <p><strong>Email:</strong> <a href="mailto:sainagalla2022@gmail.com">sainagalla2022@gmail.com</a></p>
+            <p><strong>Phone:</strong> +1 940-395-7902</p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/venkata-sai-nagalla" target="_blank" rel="noreferrer">linkedin.com/in/venkata-sai-nagalla</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/sainagalla2022" target="_blank" rel="noreferrer">github.com/sainagalla2022</a></p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Venkata Sai Nagalla · Built with HTML &amp; CSS
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
